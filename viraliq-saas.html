@@ -1,0 +1,656 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ViralIQ — Dominate Every Platform</title>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:ital,wght@0,300;0,400;0,500;1,300&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #080b12;
+    --bg2: #0d1220;
+    --bg3: #111827;
+    --surface: #161f33;
+    --border: rgba(255,255,255,0.07);
+    --border2: rgba(255,255,255,0.12);
+    --text: #e8edf8;
+    --muted: #6b7a99;
+    --accent: #4ade80;
+    --accent2: #22d3ee;
+    --accent3: #f59e0b;
+    --red: #f87171;
+    --pink: #f472b6;
+    --display: 'Syne', sans-serif;
+    --body: 'DM Sans', sans-serif;
+  }
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+  body { background: var(--bg); color: var(--text); font-family: var(--body); font-size: 16px; line-height: 1.7; overflow-x: hidden; }
+
+  /* NAV */
+  nav { position: fixed; top: 0; left: 0; right: 0; z-index: 100; padding: 18px 40px; display: flex; align-items: center; justify-content: space-between; border-bottom: 1px solid var(--border); background: rgba(8,11,18,0.85); backdrop-filter: blur(12px); }
+  .logo { font-family: var(--display); font-size: 22px; font-weight: 800; letter-spacing: -0.5px; }
+  .logo span { color: var(--accent); }
+  .nav-links { display: flex; gap: 32px; list-style: none; }
+  .nav-links a { color: var(--muted); text-decoration: none; font-size: 14px; transition: color 0.2s; }
+  .nav-links a:hover { color: var(--text); }
+  .nav-cta { background: var(--accent); color: #030a03; font-family: var(--display); font-weight: 700; font-size: 13px; padding: 10px 22px; border-radius: 6px; text-decoration: none; letter-spacing: 0.3px; transition: opacity 0.2s; }
+  .nav-cta:hover { opacity: 0.85; }
+
+  /* HERO */
+  .hero { min-height: 100vh; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; padding: 120px 24px 80px; position: relative; overflow: hidden; }
+  .hero::before { content: ''; position: absolute; top: -200px; left: 50%; transform: translateX(-50%); width: 700px; height: 700px; background: radial-gradient(circle, rgba(74,222,128,0.08) 0%, transparent 70%); pointer-events: none; }
+  .hero::after { content: ''; position: absolute; bottom: -100px; right: -100px; width: 500px; height: 500px; background: radial-gradient(circle, rgba(34,211,238,0.06) 0%, transparent 70%); pointer-events: none; }
+  .hero-badge { display: inline-flex; align-items: center; gap: 8px; background: rgba(74,222,128,0.1); border: 1px solid rgba(74,222,128,0.25); color: var(--accent); font-size: 12px; font-weight: 500; padding: 6px 14px; border-radius: 100px; margin-bottom: 28px; letter-spacing: 0.5px; animation: fadeUp 0.6s ease both; }
+  .hero-badge::before { content: ''; width: 6px; height: 6px; background: var(--accent); border-radius: 50%; animation: pulse 2s infinite; }
+  @keyframes pulse { 0%,100%{opacity:1;transform:scale(1)} 50%{opacity:0.5;transform:scale(0.8)} }
+  .hero h1 { font-family: var(--display); font-size: clamp(44px, 7vw, 88px); font-weight: 800; line-height: 1.0; letter-spacing: -2px; margin-bottom: 24px; animation: fadeUp 0.6s 0.1s ease both; }
+  .hero h1 .line2 { display: block; background: linear-gradient(135deg, var(--accent) 0%, var(--accent2) 100%); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text; }
+  .hero p { max-width: 560px; color: var(--muted); font-size: 18px; font-weight: 300; margin-bottom: 40px; animation: fadeUp 0.6s 0.2s ease both; }
+  .hero-btns { display: flex; gap: 14px; justify-content: center; flex-wrap: wrap; animation: fadeUp 0.6s 0.3s ease both; }
+  .btn-primary { background: var(--accent); color: #030a03; font-family: var(--display); font-weight: 700; font-size: 15px; padding: 14px 32px; border-radius: 8px; text-decoration: none; transition: all 0.2s; border: none; cursor: pointer; }
+  .btn-primary:hover { transform: translateY(-2px); box-shadow: 0 12px 40px rgba(74,222,128,0.3); }
+  .btn-outline { background: transparent; color: var(--text); font-family: var(--display); font-weight: 600; font-size: 15px; padding: 14px 32px; border-radius: 8px; text-decoration: none; border: 1px solid var(--border2); transition: all 0.2s; cursor: pointer; }
+  .btn-outline:hover { background: var(--surface); border-color: rgba(255,255,255,0.2); }
+  .hero-stats { display: flex; gap: 48px; justify-content: center; margin-top: 64px; padding-top: 64px; border-top: 1px solid var(--border); animation: fadeUp 0.6s 0.4s ease both; }
+  .stat-num { font-family: var(--display); font-size: 32px; font-weight: 800; color: var(--text); display: block; }
+  .stat-label { font-size: 13px; color: var(--muted); }
+  @keyframes fadeUp { from{opacity:0;transform:translateY(20px)} to{opacity:1;transform:translateY(0)} }
+
+  /* PLATFORMS */
+  .platforms { padding: 20px 40px; display: flex; align-items: center; justify-content: center; gap: 40px; border-bottom: 1px solid var(--border); background: var(--bg2); flex-wrap: wrap; }
+  .platform-pill { display: flex; align-items: center; gap: 8px; color: var(--muted); font-size: 13px; font-weight: 500; }
+  .plat-icon { width: 28px; height: 28px; border-radius: 6px; display: flex; align-items: center; justify-content: center; font-size: 14px; font-weight: 800; color: #fff; }
+  .plat-yt { background: #FF0000; }
+  .plat-ig { background: linear-gradient(135deg,#f09433,#e6683c,#dc2743,#cc2366,#bc1888); }
+  .plat-fb { background: #1877F2; }
+  .plat-x { background: #000; border: 1px solid #333; }
+  .plat-tt { background: #000; }
+
+  /* SECTION */
+  section { padding: 100px 40px; max-width: 1200px; margin: 0 auto; }
+  .section-tag { font-size: 11px; font-weight: 600; letter-spacing: 2px; color: var(--accent); text-transform: uppercase; margin-bottom: 14px; }
+  .section-title { font-family: var(--display); font-size: clamp(32px, 4vw, 52px); font-weight: 800; letter-spacing: -1px; line-height: 1.1; margin-bottom: 16px; }
+  .section-sub { color: var(--muted); font-size: 17px; font-weight: 300; max-width: 520px; }
+
+  /* FEATURES */
+  .features-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 2px; margin-top: 60px; background: var(--border); border-radius: 16px; overflow: hidden; }
+  .feat-card { background: var(--bg2); padding: 36px 32px; transition: background 0.2s; }
+  .feat-card:hover { background: var(--surface); }
+  .feat-icon { width: 44px; height: 44px; border-radius: 10px; display: flex; align-items: center; justify-content: center; font-size: 20px; margin-bottom: 20px; }
+  .feat-icon.green { background: rgba(74,222,128,0.12); }
+  .feat-icon.cyan { background: rgba(34,211,238,0.12); }
+  .feat-icon.amber { background: rgba(245,158,11,0.12); }
+  .feat-icon.pink { background: rgba(244,114,182,0.12); }
+  .feat-icon.red { background: rgba(248,113,113,0.12); }
+  .feat-icon.purple { background: rgba(167,139,250,0.12); }
+  .feat-title { font-family: var(--display); font-size: 17px; font-weight: 700; margin-bottom: 10px; }
+  .feat-desc { color: var(--muted); font-size: 14px; line-height: 1.7; }
+
+  /* HOW IT WORKS */
+  .how-wrap { display: grid; grid-template-columns: 1fr 1fr; gap: 80px; align-items: center; margin-top: 60px; }
+  .steps { display: flex; flex-direction: column; gap: 32px; }
+  .step { display: flex; gap: 20px; align-items: flex-start; }
+  .step-num { width: 36px; height: 36px; border-radius: 8px; background: rgba(74,222,128,0.1); border: 1px solid rgba(74,222,128,0.25); display: flex; align-items: center; justify-content: center; font-family: var(--display); font-size: 13px; font-weight: 800; color: var(--accent); flex-shrink: 0; }
+  .step-title { font-family: var(--display); font-size: 16px; font-weight: 700; margin-bottom: 6px; }
+  .step-desc { color: var(--muted); font-size: 14px; }
+  .how-visual { background: var(--bg2); border: 1px solid var(--border); border-radius: 16px; padding: 28px; }
+  .visual-header { display: flex; align-items: center; gap: 8px; margin-bottom: 20px; }
+  .dot { width: 10px; height: 10px; border-radius: 50%; }
+  .dot.r { background: #f87171; }
+  .dot.y { background: #fbbf24; }
+  .dot.g { background: var(--accent); }
+  .visual-title { font-size: 12px; color: var(--muted); margin-left: auto; }
+  .output-line { display: flex; align-items: flex-start; gap: 10px; padding: 10px 0; border-bottom: 1px solid var(--border); }
+  .output-line:last-child { border-bottom: none; }
+  .out-badge { font-size: 9px; font-weight: 700; padding: 2px 7px; border-radius: 4px; flex-shrink: 0; margin-top: 3px; }
+  .out-badge.viral { background: rgba(248,113,113,0.15); color: #f87171; }
+  .out-badge.seo { background: rgba(34,211,238,0.15); color: var(--accent2); }
+  .out-badge.hook { background: rgba(167,139,250,0.15); color: #a78bfa; }
+  .out-text { font-size: 13px; color: var(--text); line-height: 1.5; }
+
+  /* PLATFORMS SECTION */
+  .platform-cards { display: grid; grid-template-columns: repeat(5, 1fr); gap: 12px; margin-top: 60px; }
+  .pcard { background: var(--bg2); border: 1px solid var(--border); border-radius: 12px; padding: 24px 18px; text-align: center; transition: all 0.2s; cursor: pointer; }
+  .pcard:hover { border-color: var(--border2); transform: translateY(-4px); }
+  .pcard-icon { font-size: 28px; margin-bottom: 12px; display: block; }
+  .pcard-name { font-family: var(--display); font-size: 14px; font-weight: 700; margin-bottom: 6px; }
+  .pcard-count { font-size: 12px; color: var(--muted); }
+  .pcard-bar { height: 3px; border-radius: 2px; margin-top: 14px; }
+  .pcard:nth-child(1) .pcard-bar { background: #FF0000; }
+  .pcard:nth-child(2) .pcard-bar { background: linear-gradient(90deg,#f09433,#bc1888); }
+  .pcard:nth-child(3) .pcard-bar { background: #1877F2; }
+  .pcard:nth-child(4) .pcard-bar { background: #888; }
+  .pcard:nth-child(5) .pcard-bar { background: linear-gradient(90deg,#ff0050,#00f2ea); }
+
+  /* PRICING */
+  .pricing-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; margin-top: 60px; }
+  .price-card { background: var(--bg2); border: 1px solid var(--border); border-radius: 16px; padding: 36px 30px; position: relative; transition: all 0.2s; }
+  .price-card:hover { transform: translateY(-4px); }
+  .price-card.featured { border-color: rgba(74,222,128,0.4); background: linear-gradient(135deg, rgba(74,222,128,0.05) 0%, var(--bg2) 100%); }
+  .featured-badge { position: absolute; top: -12px; left: 50%; transform: translateX(-50%); background: var(--accent); color: #030a03; font-size: 11px; font-weight: 800; padding: 4px 14px; border-radius: 100px; font-family: var(--display); letter-spacing: 0.5px; white-space: nowrap; }
+  .plan-name { font-family: var(--display); font-size: 14px; font-weight: 700; color: var(--muted); letter-spacing: 1px; text-transform: uppercase; margin-bottom: 16px; }
+  .plan-price { font-family: var(--display); font-size: 48px; font-weight: 800; line-height: 1; margin-bottom: 8px; }
+  .plan-price sup { font-size: 22px; vertical-align: top; margin-top: 10px; font-weight: 600; }
+  .plan-period { font-size: 13px; color: var(--muted); margin-bottom: 28px; }
+  .plan-features { list-style: none; display: flex; flex-direction: column; gap: 12px; margin-bottom: 32px; }
+  .plan-features li { display: flex; align-items: center; gap: 10px; font-size: 14px; color: var(--muted); }
+  .plan-features li::before { content: ''; width: 16px; height: 16px; border-radius: 50%; background: rgba(74,222,128,0.15); border: 1px solid rgba(74,222,128,0.3); display: flex; align-items: center; justify-content: center; flex-shrink: 0; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12'%3E%3Cpath d='M2 6l3 3 5-5' stroke='%234ade80' stroke-width='1.5' fill='none' stroke-linecap='round'/%3E%3C/svg%3E"); background-repeat: no-repeat; background-position: center; background-size: 10px; }
+  .plan-features li.dim { opacity: 0.4; }
+  .plan-features li.dim::before { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12'%3E%3Cpath d='M3 3l6 6M9 3l-6 6' stroke='%236b7a99' stroke-width='1.5' stroke-linecap='round'/%3E%3C/svg%3E"); background-color: rgba(107,122,153,0.1); border-color: rgba(107,122,153,0.2); }
+  .plan-btn { width: 100%; padding: 13px; border-radius: 8px; font-family: var(--display); font-weight: 700; font-size: 14px; cursor: pointer; border: none; transition: all 0.2s; }
+  .plan-btn.outline { background: transparent; border: 1px solid var(--border2); color: var(--text); }
+  .plan-btn.outline:hover { background: var(--surface); }
+  .plan-btn.filled { background: var(--accent); color: #030a03; }
+  .plan-btn.filled:hover { opacity: 0.9; }
+
+  /* TESTIMONIALS */
+  .testi-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; margin-top: 60px; }
+  .testi-card { background: var(--bg2); border: 1px solid var(--border); border-radius: 14px; padding: 28px 24px; }
+  .stars { color: var(--accent3); font-size: 14px; margin-bottom: 14px; letter-spacing: 2px; }
+  .testi-quote { font-size: 14px; color: var(--muted); line-height: 1.7; margin-bottom: 20px; font-style: italic; }
+  .testi-author { display: flex; align-items: center; gap: 12px; }
+  .avatar { width: 36px; height: 36px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-family: var(--display); font-size: 13px; font-weight: 800; color: #fff; flex-shrink: 0; }
+  .av1 { background: linear-gradient(135deg,#f59e0b,#ef4444); }
+  .av2 { background: linear-gradient(135deg,#06b6d4,#3b82f6); }
+  .av3 { background: linear-gradient(135deg,#8b5cf6,#ec4899); }
+  .av4 { background: linear-gradient(135deg,#10b981,#06b6d4); }
+  .av5 { background: linear-gradient(135deg,#f97316,#f59e0b); }
+  .av6 { background: linear-gradient(135deg,#6366f1,#8b5cf6); }
+  .author-name { font-family: var(--display); font-size: 13px; font-weight: 700; }
+  .author-role { font-size: 12px; color: var(--muted); }
+  .testi-platform { margin-left: auto; font-size: 11px; color: var(--muted); background: var(--surface); padding: 3px 9px; border-radius: 100px; }
+
+  /* FAQ */
+  .faq-list { margin-top: 60px; display: flex; flex-direction: column; gap: 2px; }
+  .faq-item { background: var(--bg2); border-radius: 10px; overflow: hidden; }
+  .faq-q { padding: 20px 24px; font-family: var(--display); font-size: 15px; font-weight: 600; cursor: pointer; display: flex; justify-content: space-between; align-items: center; transition: background 0.2s; }
+  .faq-q:hover { background: var(--surface); }
+  .faq-q .arrow { font-size: 18px; color: var(--muted); transition: transform 0.2s; }
+  .faq-a { max-height: 0; overflow: hidden; transition: max-height 0.3s ease; }
+  .faq-a-inner { padding: 0 24px 20px; color: var(--muted); font-size: 14px; line-height: 1.7; }
+  .faq-item.open .faq-a { max-height: 200px; }
+  .faq-item.open .arrow { transform: rotate(45deg); }
+
+  /* CTA */
+  .cta-section { text-align: center; padding: 100px 40px; position: relative; overflow: hidden; }
+  .cta-section::before { content: ''; position: absolute; top: 50%; left: 50%; transform: translate(-50%,-50%); width: 600px; height: 400px; background: radial-gradient(ellipse, rgba(74,222,128,0.07) 0%, transparent 70%); pointer-events: none; }
+  .cta-section h2 { font-family: var(--display); font-size: clamp(36px, 5vw, 64px); font-weight: 800; letter-spacing: -1.5px; line-height: 1.05; margin-bottom: 20px; }
+  .cta-section p { color: var(--muted); font-size: 17px; margin-bottom: 40px; }
+
+  /* FOOTER */
+  footer { border-top: 1px solid var(--border); padding: 48px 40px; display: flex; justify-content: space-between; align-items: center; flex-wrap: gap; }
+  .footer-logo { font-family: var(--display); font-size: 18px; font-weight: 800; }
+  .footer-logo span { color: var(--accent); }
+  .footer-links { display: flex; gap: 24px; }
+  .footer-links a { color: var(--muted); font-size: 13px; text-decoration: none; transition: color 0.2s; }
+  .footer-links a:hover { color: var(--text); }
+  .footer-copy { color: var(--muted); font-size: 12px; }
+
+  /* DIVIDER */
+  .full-divider { border: none; border-top: 1px solid var(--border); margin: 0; }
+
+  /* SCROLLBAR */
+  ::-webkit-scrollbar { width: 6px; }
+  ::-webkit-scrollbar-track { background: var(--bg); }
+  ::-webkit-scrollbar-thumb { background: var(--surface); border-radius: 3px; }
+
+  @media (max-width: 900px) {
+    nav { padding: 16px 20px; }
+    .nav-links { display: none; }
+    section { padding: 72px 20px; }
+    .features-grid { grid-template-columns: 1fr 1fr; }
+    .how-wrap { grid-template-columns: 1fr; gap: 40px; }
+    .platform-cards { grid-template-columns: repeat(3, 1fr); }
+    .pricing-grid { grid-template-columns: 1fr; }
+    .testi-grid { grid-template-columns: 1fr 1fr; }
+    .hero-stats { gap: 28px; }
+    footer { flex-direction: column; gap: 20px; text-align: center; }
+  }
+  @media (max-width: 600px) {
+    .features-grid { grid-template-columns: 1fr; }
+    .platform-cards { grid-template-columns: repeat(2, 1fr); }
+    .testi-grid { grid-template-columns: 1fr; }
+    .hero-stats { flex-direction: column; gap: 20px; }
+    .platforms { gap: 20px; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="logo">Viral<span>IQ</span></div>
+  <ul class="nav-links">
+    <li><a href="#features">Features</a></li>
+    <li><a href="#platforms">Platforms</a></li>
+    <li><a href="#pricing">Pricing</a></li>
+    <li><a href="#testimonials">Reviews</a></li>
+    <li><a href="#faq">FAQ</a></li>
+  </ul>
+  <a href="#pricing" class="nav-cta">Start Free Trial</a>
+</nav>
+
+<!-- HERO -->
+<div class="hero">
+  <div class="hero-badge">AI-powered social media growth engine</div>
+  <h1>
+    Go Viral on<br>
+    <span class="line2">Every Platform</span>
+  </h1>
+  <p>Generate viral titles, SEO hooks, hashtags, and content scripts for YouTube, Instagram, Facebook, X, and TikTok — instantly.</p>
+  <div class="hero-btns">
+    <a href="#pricing" class="btn-primary">Start Free — No Credit Card</a>
+    <a href="#features" class="btn-outline">See How It Works</a>
+  </div>
+  <div class="hero-stats">
+    <div>
+      <span class="stat-num">2.4M+</span>
+      <span class="stat-label">Titles Generated</span>
+    </div>
+    <div>
+      <span class="stat-num">58K+</span>
+      <span class="stat-label">Creators Using ViralIQ</span>
+    </div>
+    <div>
+      <span class="stat-num">5</span>
+      <span class="stat-label">Platforms Covered</span>
+    </div>
+    <div>
+      <span class="stat-num">9.4/10</span>
+      <span class="stat-label">Avg. User Rating</span>
+    </div>
+  </div>
+</div>
+
+<!-- PLATFORM STRIP -->
+<div class="platforms">
+  <div class="platform-pill"><div class="plat-icon plat-yt">▶</div> YouTube</div>
+  <div class="platform-pill"><div class="plat-icon plat-ig" style="font-size:12px;font-weight:900;">✦</div> Instagram</div>
+  <div class="platform-pill"><div class="plat-icon plat-fb" style="font-size:16px;font-weight:900;">f</div> Facebook</div>
+  <div class="platform-pill"><div class="plat-icon plat-x" style="font-size:13px;font-weight:900;">𝕏</div> X / Twitter</div>
+  <div class="platform-pill"><div class="plat-icon plat-tt" style="font-size:14px;font-weight:900;">♪</div> TikTok</div>
+</div>
+
+<hr class="full-divider">
+
+<!-- FEATURES -->
+<section id="features">
+  <div class="section-tag">What you get</div>
+  <h2 class="section-title">Everything you need to go viral — in one tool</h2>
+  <p class="section-sub">Stop guessing. ViralIQ uses real-time platform data and AI to generate content that actually gets clicks, views, and followers.</p>
+  <div class="features-grid">
+    <div class="feat-card">
+      <div class="feat-icon green">🔥</div>
+      <div class="feat-title">Viral Title Generator</div>
+      <p class="feat-desc">Get 10 irresistible, emotion-driven titles for any topic. Engineered for maximum CTR across all platforms.</p>
+    </div>
+    <div class="feat-card">
+      <div class="feat-icon cyan">🔍</div>
+      <div class="feat-title">SEO Title Optimizer</div>
+      <p class="feat-desc">Keyword-rich titles built to rank on YouTube search, Facebook discover, and TikTok's explore tab.</p>
+    </div>
+    <div class="feat-card">
+      <div class="feat-icon amber">#</div>
+      <div class="feat-title">Smart Hashtag Builder</div>
+      <p class="feat-desc">15 platform-specific hashtags per topic — mixed high-volume and low-competition for maximum discoverability.</p>
+    </div>
+    <div class="feat-card">
+      <div class="feat-icon pink">⚡</div>
+      <div class="feat-title">Hook Script Writer</div>
+      <p class="feat-desc">5 killer opening hooks that grab attention in the first 3 seconds. Never lose a viewer in the intro again.</p>
+    </div>
+    <div class="feat-card">
+      <div class="feat-icon red">🎯</div>
+      <div class="feat-title">Viral Angle Finder</div>
+      <p class="feat-desc">Discover the unique twist that makes your content unforgettable — the angle nobody else in your niche is using.</p>
+    </div>
+    <div class="feat-card">
+      <div class="feat-icon purple">📅</div>
+      <div class="feat-title">30-Day Content Calendar</div>
+      <p class="feat-desc">Full monthly content plan tailored to each platform with optimal posting times, formats, and themes.</p>
+    </div>
+  </div>
+</section>
+
+<hr class="full-divider">
+
+<!-- HOW IT WORKS -->
+<section>
+  <div class="section-tag">How it works</div>
+  <div class="how-wrap">
+    <div>
+      <h2 class="section-title">From topic to viral content in 10 seconds</h2>
+      <p class="section-sub" style="margin-bottom:40px;">No experience needed. Just type your topic, pick your platforms, and watch ViralIQ do the rest.</p>
+      <div class="steps">
+        <div class="step">
+          <div class="step-num">1</div>
+          <div>
+            <div class="step-title">Enter your topic</div>
+            <div class="step-desc">Type any subject — a product, a tutorial idea, a trend you want to cover.</div>
+          </div>
+        </div>
+        <div class="step">
+          <div class="step-num">2</div>
+          <div>
+            <div class="step-title">Choose your platforms</div>
+            <div class="step-desc">Select one or all five platforms. ViralIQ customizes output for each platform's unique algorithm.</div>
+          </div>
+        </div>
+        <div class="step">
+          <div class="step-num">3</div>
+          <div>
+            <div class="step-title">Get your full content kit</div>
+            <div class="step-desc">Receive viral titles, SEO titles, hashtags, hooks, and your unique viral angle — all in one click.</div>
+          </div>
+        </div>
+        <div class="step">
+          <div class="step-num">4</div>
+          <div>
+            <div class="step-title">Post and grow</div>
+            <div class="step-desc">Use your content strategy to post with confidence. Watch your reach, views, and followers climb.</div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="how-visual">
+      <div class="visual-header">
+        <div class="dot r"></div><div class="dot y"></div><div class="dot g"></div>
+        <div class="visual-title">ViralIQ Output — YouTube</div>
+      </div>
+      <div style="font-size:11px;color:var(--muted);margin-bottom:14px;padding-bottom:14px;border-bottom:1px solid var(--border);">Topic: "How to grow on social media"</div>
+      <div class="output-line">
+        <span class="out-badge viral">VIRAL</span>
+        <span class="out-text">YouTube is hiding this from small creators (watch before deleted)</span>
+      </div>
+      <div class="output-line">
+        <span class="out-badge viral">VIRAL</span>
+        <span class="out-text">I grew to 100K subs in 90 days — here's the insane truth</span>
+      </div>
+      <div class="output-line">
+        <span class="out-badge seo">SEO</span>
+        <span class="out-text">How to grow YouTube channel fast 2025 beginners guide</span>
+      </div>
+      <div class="output-line">
+        <span class="out-badge hook">HOOK</span>
+        <span class="out-text">"I lost 5 years wasting time on YouTube... until I discovered the one thing that 10x'd my channel overnight."</span>
+      </div>
+      <div style="margin-top:16px;display:flex;flex-wrap:wrap;gap:6px;">
+        <span style="font-size:11px;background:rgba(74,222,128,0.1);color:var(--accent);padding:3px 9px;border-radius:100px;">#YouTubeGrowth</span>
+        <span style="font-size:11px;background:rgba(74,222,128,0.1);color:var(--accent);padding:3px 9px;border-radius:100px;">#SmallYouTuber</span>
+        <span style="font-size:11px;background:rgba(74,222,128,0.1);color:var(--accent);padding:3px 9px;border-radius:100px;">#ViralVideo</span>
+        <span style="font-size:11px;background:rgba(74,222,128,0.1);color:var(--accent);padding:3px 9px;border-radius:100px;">#ContentCreator</span>
+        <span style="font-size:11px;background:rgba(74,222,128,0.1);color:var(--accent);padding:3px 9px;border-radius:100px;">+11 more</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<hr class="full-divider">
+
+<!-- PLATFORMS -->
+<section id="platforms">
+  <div class="section-tag">Platform coverage</div>
+  <h2 class="section-title">Built for every major platform</h2>
+  <p class="section-sub">Each platform has a unique algorithm. ViralIQ speaks all five languages fluently.</p>
+  <div class="platform-cards">
+    <div class="pcard">
+      <span class="pcard-icon">▶️</span>
+      <div class="pcard-name">YouTube</div>
+      <div class="pcard-count">10 viral titles · 5 SEO titles · 15 hashtags · 5 hooks</div>
+      <div class="pcard-bar"></div>
+    </div>
+    <div class="pcard">
+      <span class="pcard-icon">📸</span>
+      <div class="pcard-name">Instagram</div>
+      <div class="pcard-count">Reels, Stories & Feed — optimized captions and tags</div>
+      <div class="pcard-bar"></div>
+    </div>
+    <div class="pcard">
+      <span class="pcard-icon">👥</span>
+      <div class="pcard-name">Facebook</div>
+      <div class="pcard-count">Groups, Pages & Reels — organic reach strategy</div>
+      <div class="pcard-bar"></div>
+    </div>
+    <div class="pcard">
+      <span class="pcard-icon">𝕏</span>
+      <div class="pcard-name">X / Twitter</div>
+      <div class="pcard-count">Threads, tweets & impressions — viral angle built-in</div>
+      <div class="pcard-bar"></div>
+    </div>
+    <div class="pcard">
+      <span class="pcard-icon">🎵</span>
+      <div class="pcard-name">TikTok</div>
+      <div class="pcard-count">FYP hooks, sound strategies & niche hashtags</div>
+      <div class="pcard-bar"></div>
+    </div>
+  </div>
+</section>
+
+<hr class="full-divider">
+
+<!-- PRICING -->
+<section id="pricing">
+  <div class="section-tag">Simple pricing</div>
+  <h2 class="section-title">Grow faster than you spend</h2>
+  <p class="section-sub">All plans include a 14-day free trial. No credit card required to start.</p>
+  <div class="pricing-grid">
+    <div class="price-card">
+      <div class="plan-name">Starter</div>
+      <div class="plan-price"><sup>$</sup>0</div>
+      <div class="plan-period">Free forever</div>
+      <ul class="plan-features">
+        <li>3 content kits per month</li>
+        <li>1 platform per generation</li>
+        <li>Viral titles & hashtags</li>
+        <li class="dim">SEO title optimizer</li>
+        <li class="dim">Hook script writer</li>
+        <li class="dim">Content calendar</li>
+        <li class="dim">All 5 platforms at once</li>
+      </ul>
+      <button class="plan-btn outline">Get Started Free</button>
+    </div>
+    <div class="price-card featured">
+      <div class="featured-badge">Most Popular</div>
+      <div class="plan-name">Creator</div>
+      <div class="plan-price"><sup>$</sup>29</div>
+      <div class="plan-period">per month, billed monthly</div>
+      <ul class="plan-features">
+        <li>Unlimited content kits</li>
+        <li>All 5 platforms at once</li>
+        <li>Viral titles & hashtags</li>
+        <li>SEO title optimizer</li>
+        <li>Hook script writer</li>
+        <li>30-day content calendar</li>
+        <li class="dim">White-label exports</li>
+      </ul>
+      <button class="plan-btn filled">Start 14-Day Free Trial</button>
+    </div>
+    <div class="price-card">
+      <div class="plan-name">Agency</div>
+      <div class="plan-price"><sup>$</sup>99</div>
+      <div class="plan-period">per month, billed monthly</div>
+      <ul class="plan-features">
+        <li>Everything in Creator</li>
+        <li>Up to 10 team members</li>
+        <li>White-label PDF exports</li>
+        <li>Priority AI generation</li>
+        <li>API access</li>
+        <li>Dedicated support</li>
+        <li>Custom brand voice</li>
+      </ul>
+      <button class="plan-btn outline">Contact Sales</button>
+    </div>
+  </div>
+</section>
+
+<hr class="full-divider">
+
+<!-- TESTIMONIALS -->
+<section id="testimonials">
+  <div class="section-tag">Social proof</div>
+  <h2 class="section-title">Creators who can't live without it</h2>
+  <div class="testi-grid">
+    <div class="testi-card">
+      <div class="stars">★★★★★</div>
+      <div class="testi-quote">"I went from 800 to 42,000 YouTube subscribers in 4 months. The viral title generator alone is worth 10x the subscription price."</div>
+      <div class="testi-author">
+        <div class="avatar av1">AK</div>
+        <div>
+          <div class="author-name">Arjun Kapoor</div>
+          <div class="author-role">Tech YouTuber</div>
+        </div>
+        <div class="testi-platform">YouTube</div>
+      </div>
+    </div>
+    <div class="testi-card">
+      <div class="stars">★★★★★</div>
+      <div class="testi-quote">"The hooks section changed my TikTok game completely. My average view duration went from 8% to 61% after using these scripts."</div>
+      <div class="testi-author">
+        <div class="avatar av2">SL</div>
+        <div>
+          <div class="author-name">Sofia Lemos</div>
+          <div class="author-role">Lifestyle Creator</div>
+        </div>
+        <div class="testi-platform">TikTok</div>
+      </div>
+    </div>
+    <div class="testi-card">
+      <div class="stars">★★★★★</div>
+      <div class="testi-quote">"As a social media manager handling 12 clients, ViralIQ saves me 20+ hours a week. The agency plan is a no-brainer."</div>
+      <div class="testi-author">
+        <div class="avatar av3">MR</div>
+        <div>
+          <div class="author-name">Maya Reynolds</div>
+          <div class="author-role">Social Media Manager</div>
+        </div>
+        <div class="testi-platform">Agency</div>
+      </div>
+    </div>
+    <div class="testi-card">
+      <div class="stars">★★★★★</div>
+      <div class="testi-quote">"My Instagram Reels went from 300 views to 200K+ average. The hashtag strategy was the missing piece I'd been searching for."</div>
+      <div class="testi-author">
+        <div class="avatar av4">JP</div>
+        <div>
+          <div class="author-name">James Park</div>
+          <div class="author-role">Fitness Coach</div>
+        </div>
+        <div class="testi-platform">Instagram</div>
+      </div>
+    </div>
+    <div class="testi-card">
+      <div class="stars">★★★★★</div>
+      <div class="testi-quote">"I thought Facebook was dead. ViralIQ proved me wrong. My page grew from 1,200 to 28,000 likes in 6 weeks using their strategy."</div>
+      <div class="testi-author">
+        <div class="avatar av5">NB</div>
+        <div>
+          <div class="author-name">Nadia Bello</div>
+          <div class="author-role">Business Coach</div>
+        </div>
+        <div class="testi-platform">Facebook</div>
+      </div>
+    </div>
+    <div class="testi-card">
+      <div class="stars">★★★★★</div>
+      <div class="testi-quote">"Went from 127 to 31K followers on X in 90 days. The thread angle suggestions are insanely good — better than any Twitter growth course."</div>
+      <div class="testi-author">
+        <div class="avatar av6">DM</div>
+        <div>
+          <div class="author-name">Dev Malhotra</div>
+          <div class="author-role">SaaS Founder</div>
+        </div>
+        <div class="testi-platform">X / Twitter</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<hr class="full-divider">
+
+<!-- FAQ -->
+<section id="faq" style="max-width:760px;">
+  <div class="section-tag">Questions</div>
+  <h2 class="section-title">Common questions</h2>
+  <div class="faq-list">
+    <div class="faq-item">
+      <div class="faq-q" onclick="toggleFaq(this)">Does ViralIQ work for any niche? <span class="arrow">+</span></div>
+      <div class="faq-a"><div class="faq-a-inner">Yes. ViralIQ works for any topic — fitness, tech, cooking, finance, gaming, education, lifestyle, and more. Just enter your topic and the AI adapts to your niche automatically.</div></div>
+    </div>
+    <div class="faq-item">
+      <div class="faq-q" onclick="toggleFaq(this)">How is this different from ChatGPT? <span class="arrow">+</span></div>
+      <div class="faq-a"><div class="faq-a-inner">ViralIQ is purpose-built for social media growth. It uses platform-specific data, CTR psychology, and algorithm insights that generic AI tools don't have. Every output is optimized for real-world performance on each specific platform.</div></div>
+    </div>
+    <div class="faq-item">
+      <div class="faq-q" onclick="toggleFaq(this)">Can I use one account for all 5 platforms? <span class="arrow">+</span></div>
+      <div class="faq-a"><div class="faq-a-inner">Absolutely. On the Creator and Agency plans, you can generate content for all 5 platforms simultaneously with a single input. One topic, five fully customized content kits — in under 10 seconds.</div></div>
+    </div>
+    <div class="faq-item">
+      <div class="faq-q" onclick="toggleFaq(this)">Is there a free trial? <span class="arrow">+</span></div>
+      <div class="faq-a"><div class="faq-a-inner">Yes! The Starter plan is free forever with 3 content kits per month. Paid plans include a 14-day free trial with no credit card required. Cancel anytime.</div></div>
+    </div>
+    <div class="faq-item">
+      <div class="faq-q" onclick="toggleFaq(this)">How often are the strategies updated? <span class="arrow">+</span></div>
+      <div class="faq-a"><div class="faq-a-inner">Our AI models are retrained every 2 weeks using the latest platform algorithm changes, viral content patterns, and engagement data. You're always working with current strategies — not outdated playbooks.</div></div>
+    </div>
+    <div class="faq-item">
+      <div class="faq-q" onclick="toggleFaq(this)">Can agencies use ViralIQ for client work? <span class="arrow">+</span></div>
+      <div class="faq-a"><div class="faq-a-inner">Yes, the Agency plan is designed specifically for this. You get white-label PDF exports, up to 10 team seats, API access, and a custom brand voice setting — perfect for managing multiple client accounts.</div></div>
+    </div>
+  </div>
+</section>
+
+<hr class="full-divider">
+
+<!-- CTA -->
+<div class="cta-section">
+  <div class="section-tag" style="text-align:center;">Ready to go viral?</div>
+  <h2>Stop creating content.<br><span style="background:linear-gradient(135deg,var(--accent),var(--accent2));-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;">Start going viral.</span></h2>
+  <p>Join 58,000+ creators who use ViralIQ to grow faster on every platform.</p>
+  <div style="display:flex;gap:14px;justify-content:center;flex-wrap:wrap;">
+    <a href="#pricing" class="btn-primary">Start Free — No Credit Card</a>
+    <a href="#features" class="btn-outline">See All Features</a>
+  </div>
+  <p style="margin-top:20px;font-size:12px;color:var(--muted);">14-day free trial · Cancel anytime · 58K+ creators trust ViralIQ</p>
+</div>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-logo">Viral<span>IQ</span></div>
+  <div class="footer-links">
+    <a href="#">Privacy</a>
+    <a href="#">Terms</a>
+    <a href="#">Blog</a>
+    <a href="#">API Docs</a>
+    <a href="#">Contact</a>
+  </div>
+  <div class="footer-copy">© 2025 ViralIQ. All rights reserved.</div>
+</footer>
+
+<script>
+function toggleFaq(el) {
+  const item = el.parentElement;
+  const isOpen = item.classList.contains('open');
+  document.querySelectorAll('.faq-item').forEach(i => i.classList.remove('open'));
+  if (!isOpen) item.classList.add('open');
+}
+
+// Animate elements on scroll
+const observer = new IntersectionObserver((entries) => {
+  entries.forEach(e => {
+    if (e.isIntersecting) {
+      e.target.style.opacity = '1';
+      e.target.style.transform = 'translateY(0)';
+    }
+  });
+}, { threshold: 0.1 });
+
+document.querySelectorAll('.feat-card, .pcard, .price-card, .testi-card').forEach(el => {
+  el.style.opacity = '0';
+  el.style.transform = 'translateY(24px)';
+  el.style.transition = 'opacity 0.5s ease, transform 0.5s ease';
+  observer.observe(el);
+});
+</script>
+</body>
+</html>
